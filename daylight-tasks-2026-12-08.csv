@@ -1,0 +1,6 @@
+﻿id,title,description,category,dueDate,priority,status,createdAt,updatedAt
+fa702356-c4eb-4597-a212-02bc2894922a,CSV QA Task,"quoted, description",Import QA,2026-12-08,medium,todo,2026-12-08T06:22:07.622Z,2026-12-08T06:22:07.622Z
+welcome-1,Plan the weekly team check-in,Collect agenda items and share them with the team.,Operations,2026-12-08,high,todo,2026-12-08T06:22:07.281Z,2026-12-08T06:22:07.281Z
+welcome-2,Review the new dashboard wireframes,Leave feedback on the latest design iteration.,Design,2026-12-08,medium,in-progress,2026-12-08T06:22:07.281Z,2026-12-08T06:22:07.281Z
+welcome-3,Share project update with stakeholders,Summarize this week's progress and upcoming milestones.,Marketing,2026-12-08,medium,completed,2026-12-08T06:22:07.281Z,2026-12-08T06:22:07.281Z
+welcome-4,Outline goals for next sprint,,Product,2026-12-09,low,todo,2026-12-08T06:22:07.281Z,2026-12-08T06:22:07.281Z

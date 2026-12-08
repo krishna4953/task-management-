@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Daylight — Task management</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daylight home" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">✳</span><span>daylight</span>
+      </a>
+      <div class="workspace-label">Workspace</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></button>
+        <button class="nav-item" type="button" data-view="tasks"><span class="nav-icon" aria-hidden="true">▦</span><span>All tasks</span><span class="nav-badge" id="nav-task-count">0</span></button>
+        <button class="nav-item" type="button" data-view="daily"><span class="nav-icon" aria-hidden="true">◷</span><span>Daily tasks</span></button>
+        <button class="nav-item" type="button" data-view="board"><span class="nav-icon" aria-hidden="true">▤</span><span>Kanban board</span></button>
+      </nav>
+      <div class="side-divider"></div>
+      <nav class="side-nav" aria-label="Preferences">
+        <button class="nav-item" type="button" data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+      </nav>
+      <button class="profile-button" id="profile-button" type="button" aria-haspopup="dialog" aria-label="Open profile">
+        <span class="avatar" aria-hidden="true"><span id="profile-initials">KS</span><img id="profile-image" alt="" hidden></span>
+        <span class="avatar-copy"><span class="avatar-name" id="profile-name">Krish S.</span><span class="avatar-role" id="profile-role">Personal workspace</span></span>
+      </button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="date-label" id="date-label"></div>
+        <div class="top-actions">
+          <span class="today-pill">● &nbsp;Workspace active</span>
+          <button class="icon-button" id="theme-button" type="button" aria-label="Switch to dark theme" title="Toggle theme">◐</button>
+          <div class="notification-wrap">
+            <button class="icon-button" id="notification-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-panel" title="Notifications">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span class="notification-count" id="notification-count" hidden>0</span>
+            </button>
+            <section class="notification-panel" id="notification-panel" aria-label="Notifications" hidden>
+              <div class="notification-header"><strong>Notifications</strong><button class="text-button" id="mark-all-read" type="button">Mark all as read</button></div>
+              <div class="notification-list" id="notification-list"></div>
+            </section>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-heading">
+        <div><p class="eyebrow">Your workspace</p><h1 class="greeting" id="greeting">Good morning, Krish</h1><p class="subtitle">A little progress each day adds up to big results.</p></div>
+        <button class="primary-button" id="add-task-button" type="button"><span aria-hidden="true">＋</span> Add task</button>
+      </div>
+
+      <section id="dashboard-view" aria-label="Dashboard">
+        <div class="stats-grid" id="dashboard-stats">
+          <button class="stat-card" type="button" data-dashboard-filter="all" aria-label="Show all tasks">
+            <span class="stat-icon purple" aria-hidden="true">▦</span><span><span class="stat-value" id="total-stat">0</span><span class="stat-label">Total tasks</span></span>
+          </button>
+          <button class="stat-card" type="button" data-dashboard-filter="pending" aria-label="Show pending tasks">
+            <span class="stat-icon blue" aria-hidden="true">◷</span><span><span class="stat-value" id="pending-stat">0</span><span class="stat-label">Pending tasks</span></span>
+          </button>
+          <button class="stat-card" type="button" data-dashboard-filter="completed" aria-label="Show completed tasks">
+            <span class="stat-icon green" aria-hidden="true">✓</span><span><span class="stat-value" id="completed-stat">0</span><span class="stat-label">Completed</span></span>
+          </button>
+          <button class="stat-card" type="button" data-dashboard-filter="overdue" aria-label="Show overdue tasks">
+            <span class="stat-icon red" aria-hidden="true">!</span><span><span class="stat-value" id="overdue-stat">0</span><span class="stat-label">Overdue</span></span>
+          </button>
+        </div>
+
+        <section class="progress-panel" aria-label="Task completion progress">
+          <div class="progress-head"><span class="progress-title">Overall progress</span><span class="progress-copy" id="completion-copy">0 of 0 tasks completed</span><strong id="completion-percent">0%</strong></div>
+          <div class="progress-track" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </section>
+
+        <div class="dashboard-lower">
+          <section class="panel" aria-labelledby="today-focus-heading">
+            <div class="panel-heading"><h2 id="today-focus-heading">Today's focus</h2><button class="text-button" type="button" data-go-view="daily">See daily tasks →</button></div>
+            <div class="dashboard-task-list" id="dashboard-today"></div>
+          </section>
+          <section class="panel" aria-labelledby="workspace-tips-heading">
+            <div class="panel-heading"><h2 id="workspace-tips-heading">A clear plan, a calmer day</h2><span class="stat-icon purple" aria-hidden="true">✳</span></div>
+            <p class="dialog-copy">Capture what needs doing, choose the next step, and keep your progress visible. Your tasks stay on this device.</p>
+            <div class="progress-head dashboard-open-count"><span class="muted-note">Open tasks due today</span><strong id="dashboard-upcoming-count">0 open</strong></div>
+            <button class="secondary-button" type="button" data-go-view="tasks">Open task list</button>
+          </section>
+        </div>
+      </section>
+
+      <section id="tasks-view" aria-label="Task list" hidden>
+        <div class="section-header"><div><h2 id="tasks-heading">All tasks</h2><p id="tasks-subheading">Search, filter, and manage everything on your list.</p></div></div>
+        <div class="task-controls" aria-label="Task search and filters">
+          <input class="search-box" id="search-tasks" type="search" placeholder="Search title or description..." aria-label="Search tasks by title or description">
+          <select class="control-select" id="status-filter" aria-label="Filter by status">
+            <option value="all">All statuses</option><option value="todo">To Do</option><option value="in-progress">In Progress</option><option value="completed">Completed</option><option value="overdue">Overdue</option><option value="pending">Pending</option>
+          </select>
+          <select class="control-select" id="priority-filter" aria-label="Filter by priority">
+            <option value="all">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option>
+          </select>
+          <select class="control-select" id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select>
+          <select class="control-select" id="sort-tasks" aria-label="Sort tasks">
+            <option value="due">Sort: due date</option><option value="priority">Sort: priority</option><option value="recent">Sort: recently created</option>
+          </select>
+          <button class="secondary-button clear-filter" id="clear-filters" type="button">Clear filters</button>
+        </div>
+        <div class="task-table" id="task-list" aria-live="polite"></div>
+      </section>
+
+      <section id="board-view" aria-label="Kanban board" hidden>
+        <div class="section-header"><div><h2>Kanban board</h2><p>Drag a card to update its status. Filters apply to every column.</p></div></div>
+        <div class="board-scroll"><div class="kanban-board" id="kanban-board">
+          <section class="kanban-column" data-column="todo" data-drop-status="todo" aria-label="To Do column">
+            <div class="column-heading"><span class="column-title"><span class="column-dot"></span>To Do</span><span class="column-count" data-column-count="todo">0</span></div><div class="column-cards" data-column-cards="todo"></div>
+          </section>
+          <section class="kanban-column" data-column="in-progress" data-drop-status="in-progress" aria-label="In Progress column">
+            <div class="column-heading"><span class="column-title"><span class="column-dot progress"></span>In Progress</span><span class="column-count" data-column-count="in-progress">0</span></div><div class="column-cards" data-column-cards="in-progress"></div>
+          </section>
+          <section class="kanban-column" data-column="completed" data-drop-status="completed" aria-label="Completed column">
+            <div class="column-heading"><span class="column-title"><span class="column-dot completed"></span>Completed</span><span class="column-count" data-column-count="completed">0</span></div><div class="column-cards" data-column-cards="completed"></div>
+          </section>
+        </div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="task-dialog" aria-labelledby="task-dialog-title">
+    <div class="dialog-header"><h2 id="task-dialog-title">Create a task</h2><button class="small-icon-button" type="button" data-dialog-close="task-dialog" aria-label="Close task form">×</button></div>
+    <form class="dialog-body" id="task-form">
+      <input type="hidden" id="task-id" name="id">
+      <div class="form-grid">
+        <label class="field full">Task title<input class="form-control" id="task-title" name="title" maxlength="120" placeholder="What needs to get done?" required></label>
+        <label class="field full">Description<textarea class="form-control" id="task-description" name="description" maxlength="2000" placeholder="Add helpful details or next steps"></textarea></label>
+        <label class="field">Category<input class="form-control" id="task-category" name="category" maxlength="60" placeholder="e.g. Product" value="General"></label>
+        <label class="field">Due date<input class="form-control" id="task-due" name="dueDate" type="date" required></label>
+        <label class="field">Priority<select class="form-control" id="task-priority" name="priority"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></label>
+        <label class="field">Status<select class="form-control" id="task-status" name="status"><option value="todo">To Do</option><option value="in-progress">In Progress</option><option value="completed">Completed</option></select></label>
+      </div>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-dialog-close="task-dialog">Cancel</button><button class="primary-button" id="save-task-button" type="submit">Create task</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="profile-dialog" aria-labelledby="profile-dialog-title">
+    <div class="dialog-header"><h2 id="profile-dialog-title">Your profile</h2><button class="small-icon-button" type="button" data-dialog-close="profile-dialog" aria-label="Close profile">×</button></div>
+    <form class="dialog-body" id="profile-form">
+      <div class="profile-edit-head"><div class="profile-preview" id="profile-preview"><span>KS</span></div><label class="secondary-button" for="profile-image-input">Choose profile image</label><input class="file-input" id="profile-image-input" type="file" accept="image/*" aria-label="Choose profile image"></div>
+      <div class="form-grid">
+        <label class="field full">Full name<input class="form-control" id="profile-name-input" name="name" maxlength="80" required></label>
+        <label class="field full">Email<input class="form-control" id="profile-email-input" name="email" type="email" maxlength="120" placeholder="you@company.com"></label>
+        <label class="field">Role<input class="form-control" id="profile-role-input" name="role" maxlength="80" placeholder="Your role"></label>
+        <label class="field">Team or workspace<input class="form-control" id="profile-team-input" name="team" maxlength="80" placeholder="Your team"></label>
+      </div>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-dialog-close="profile-dialog">Cancel</button><button class="primary-button" type="submit">Save profile</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-dialog-title">
+    <div class="dialog-header"><h2 id="settings-dialog-title">Settings</h2><button class="small-icon-button" type="button" data-dialog-close="settings-dialog" aria-label="Close settings">×</button></div>
+    <div class="dialog-body">
+      <section class="settings-section"><div class="settings-row"><div><div class="settings-title">Appearance</div><div class="settings-description">Choose the theme for this browser.</div></div><button class="secondary-button" id="theme-toggle" type="button">Switch to dark</button></div></section>
+      <section class="settings-section"><div class="settings-row"><div><div class="settings-title">Export tasks</div><div class="settings-description">Download your tasks as a CSV file.</div></div><button class="secondary-button" id="export-csv" type="button">Export CSV</button></div></section>
+      <section class="settings-section"><div class="settings-row"><div><div class="settings-title">Import tasks</div><div class="settings-description">Add tasks from a valid Daylight CSV export.</div></div><button class="secondary-button" id="import-csv" type="button">Import CSV</button><input class="file-input" id="import-file" type="file" accept=".csv,text/csv" aria-label="Choose CSV file"></div></section>
+      <section class="settings-section"><div class="settings-row"><div><div class="settings-title">Clear all tasks</div><div class="settings-description">Permanently remove every saved task from this browser.</div></div><button class="danger-button" id="clear-tasks" type="button">Clear all</button></div></section>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-header"><h2 id="confirm-title">Please confirm</h2></div>
+    <div class="dialog-body"><p class="dialog-copy" id="confirm-message"></p><div class="dialog-actions"><button class="secondary-button" id="confirm-cancel" type="button">Cancel</button><button class="danger-button" id="confirm-action" type="button">Confirm</button></div></div>
+  </dialog>
+</body>
+</html>
